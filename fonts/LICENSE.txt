@@ -1,0 +1,3 @@
+Inter, Orbitron and Space Mono are distributed under the SIL Open Font License, Version 1.1.
+Files downloaded from Google Fonts (fonts.google.com) for self-hosting (latin and latin-ext subsets).
+License text: https://openfontlicense.org/open-font-license-official-text/

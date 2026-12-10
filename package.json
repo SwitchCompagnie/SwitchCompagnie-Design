@@ -1,0 +1,56 @@
+{
+  "name": "@switchcompagnie/design",
+  "version": "1.0.0",
+  "description": "Kit de design de Switch Compagnie : thèmes clair et sombre, composants sc-*, polices et images, pour les sites Laravel avec Tailwind CSS 4.",
+  "license": "MIT",
+  "author": "Switch Compagnie (https://switchcompagnie.eu)",
+  "homepage": "https://storybook.switchcompagnie.eu",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SwitchCompagnie/SwitchCompagnie-Design.git"
+  },
+  "bugs": "https://github.com/SwitchCompagnie/SwitchCompagnie-Design/issues",
+  "keywords": [
+    "switchcompagnie",
+    "design-system",
+    "tailwindcss",
+    "laravel",
+    "css",
+    "theme"
+  ],
+  "type": "module",
+  "style": "index.css",
+  "files": [
+    "index.css",
+    "tailwind.css",
+    "css",
+    "fonts",
+    "images"
+  ],
+  "exports": {
+    ".": {
+      "style": "./index.css",
+      "default": "./index.css"
+    },
+    "./tailwind.css": "./tailwind.css",
+    "./index.css": "./index.css",
+    "./css/*": "./css/*",
+    "./fonts/*": "./fonts/*",
+    "./images/*": "./images/*",
+    "./package.json": "./package.json"
+  },
+  "sideEffects": [
+    "*.css"
+  ],
+  "peerDependencies": {
+    "tailwindcss": "^4.0.0"
+  },
+  "peerDependenciesMeta": {
+    "tailwindcss": {
+      "optional": true
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
