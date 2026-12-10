@@ -13,8 +13,10 @@ npm install @switchcompagnie/design
 Avant la publication sur npm, ou pour figer une version précise :
 
 ```bash
-npm install github:SwitchCompagnie/SwitchCompagnie-Design#v1.0.0
+npm install github:SwitchCompagnie/SwitchCompagnie-Design#v1.0.0 --allow-git=root
 ```
+
+npm 12 refuse par défaut les dépendances git : l'option `--allow-git=root` l'autorise pour ce paquet seulement.
 
 ## Laravel + Tailwind CSS 4
 
