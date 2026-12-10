@@ -1,6 +1,6 @@
 # @switchcompagnie/design
 
-Kit de design de [Switch Compagnie](https://switchcompagnie.eu) pour les sites Laravel avec Tailwind CSS 4 : thèmes clair et sombre, composants `sc-*`, polices Inter, Orbitron et Space Mono, logos.
+Kit de design de [Switch Compagnie](https://switchcompagnie.eu) pour les sites Laravel avec Tailwind CSS 4 : thèmes clair et sombre, composants `sc-*`, polices Inter, Orbitron et Space Mono, logos, et les scripts communs `guard.js` et `cookie.js`.
 
 Référence visuelle et markup des composants : [storybook.switchcompagnie.eu](https://storybook.switchcompagnie.eu).
 
@@ -13,10 +13,10 @@ npm install @switchcompagnie/design
 Avant la publication sur npm, ou pour figer une version précise :
 
 ```bash
-npm install github:SwitchCompagnie/SwitchCompagnie-Design#v1.0.0 --allow-git=root
+npm install https://github.com/SwitchCompagnie/SwitchCompagnie-Design/releases/download/v1.1.0/switchcompagnie-design-1.1.0.tgz --allow-remote=root
 ```
 
-npm 12 refuse par défaut les dépendances git : l'option `--allow-git=root` l'autorise pour ce paquet seulement.
+npm 12 refuse par défaut les archives distantes : ajouter `allow-remote=root` au `.npmrc` du projet pour l'autoriser sur les dépendances directes seulement.
 
 ## Laravel + Tailwind CSS 4
 
@@ -53,6 +53,35 @@ Compléments optionnels du site principal (préchargeur, effets de texte) :
 @import '@switchcompagnie/design/css/extras.css';
 ```
 
+## Scripts guard.js et cookie.js
+
+Les mêmes scripts que switchcompagnie.eu, servis par le projet lui-même. Dans `vite.config.js`, ajouter les deux fichiers aux entrées :
+
+```js
+input: [
+    'resources/css/app.css',
+    'resources/js/app.js',
+    'node_modules/@switchcompagnie/design/js/guard.js',
+    'node_modules/@switchcompagnie/design/js/cookie.js',
+],
+```
+
+Puis dans le `<head>` du layout :
+
+```blade
+<script src="{{ Vite::asset('node_modules/@switchcompagnie/design/js/guard.js') }}" defer></script>
+<script
+    src="{{ Vite::asset('node_modules/@switchcompagnie/design/js/cookie.js') }}"
+    defer
+    data-lang="{{ app()->getLocale() === 'en' ? 'en' : 'fr' }}"
+    data-privacy-url="https://switchcompagnie.eu/legal/privacy"
+    data-theme="auto"
+></script>
+```
+
+- `guard.js` : protection du contenu (clic droit, sélection, copie, outils de développement) et message dans la console.
+- `cookie.js` : avis cookies. Réglages possibles sur la balise : `data-lang` (`fr`, `en`, `auto`), `data-privacy-url`, `data-storage-key`, `data-theme` (`dark`, `light`, `auto`), ou avant le chargement avec `window.SC_COOKIE = { … }`.
+
 ## Sans Tailwind
 
 ```css
@@ -62,7 +91,7 @@ Compléments optionnels du site principal (préchargeur, effets de texte) :
 Ou directement depuis un CDN :
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SwitchCompagnie/SwitchCompagnie-Design@v1.0.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SwitchCompagnie/SwitchCompagnie-Design@v1.1.0/index.css">
 ```
 
 ## Images
@@ -75,7 +104,7 @@ Fichiers disponibles : `logo.png`, `logo-grey.png`, `og.png`, `placeholder-avata
 
 ## Mise à jour
 
-Le Storybook reste la source. Après une modification du kit dans [SwitchCompagnie-Storybook](https://github.com/SwitchCompagnie/SwitchCompagnie-Storybook) :
+Le Storybook reste la source du CSS, des polices et des images ; Main-Web reste la source de `guard.js` et `cookie.js`. Après une modification du kit dans [SwitchCompagnie-Storybook](https://github.com/SwitchCompagnie/SwitchCompagnie-Storybook) :
 
 ```bash
 npm run export:design
