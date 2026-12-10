@@ -13,7 +13,7 @@ npm install @switchcompagnie/design
 Avant la publication sur npm, ou pour figer une version précise :
 
 ```bash
-npm install https://github.com/SwitchCompagnie/SwitchCompagnie-Design/releases/download/v1.1.0/switchcompagnie-design-1.1.0.tgz --allow-remote=root
+npm install https://github.com/SwitchCompagnie/SwitchCompagnie-Design/releases/download/v1.1.1/switchcompagnie-design-1.1.1.tgz --allow-remote=root
 ```
 
 npm 12 refuse par défaut les archives distantes : ajouter `allow-remote=root` au `.npmrc` du projet pour l'autoriser sur les dépendances directes seulement.
@@ -55,6 +55,8 @@ Compléments optionnels du site principal (préchargeur, effets de texte) :
 
 ## Scripts guard.js et cookie.js
 
+Ils ne dépendent ni de Tailwind ni du reste du kit : un projet en Tailwind 3, ou sans Tailwind, peut installer le package pour ses seuls scripts.
+
 Les mêmes scripts que switchcompagnie.eu, servis par le projet lui-même. Dans `vite.config.js`, ajouter les deux fichiers aux entrées :
 
 ```js
@@ -91,7 +93,7 @@ Puis dans le `<head>` du layout :
 Ou directement depuis un CDN :
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SwitchCompagnie/SwitchCompagnie-Design@v1.1.0/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/SwitchCompagnie/SwitchCompagnie-Design@v1.1.1/index.css">
 ```
 
 ## Images
